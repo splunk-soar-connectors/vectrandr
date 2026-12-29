@@ -22,7 +22,6 @@
 
 import copy
 
-
 MARK_DETECTION_RESP = {"_meta": {"level": "Success", "message": "Successfully marked detections"}}
 
 MARK_INVALID_DETECTION_RESP = {
