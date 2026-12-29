@@ -33,7 +33,9 @@ class TestConnectivityAction(BaseAction):
         self._connector.util._create_critical_severity()
         self._connector.save_progress("Getting list of entities")
         url = f"{consts.VECTRA_API_VERSION}{consts.VECTRA_TEST_CONNECTIVITY_ENDPOINT}"
-        ret_val, _ = self._connector.util._make_rest_call_helper(url, self._action_result, params={"page_size": 1})
+        ret_val, _ = self._connector.util._make_rest_call_helper(
+            url, self._action_result, params={"page_size": 1}
+        )
         if phantom.is_fail(ret_val):
             self._connector.save_progress(consts.VECTRA_ERROR_TEST_CONNECTIVITY)
             return self._action_result.get_status()

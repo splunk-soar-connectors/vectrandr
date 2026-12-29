@@ -51,7 +51,13 @@ class ResolveAssignmentAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         self.test_json["parameters"] = [
-            {"assignment_id": 156, "outcome": "Benign True Positive", "note": "Test Note", "triage_as": "Test", "detection_ids": "1000,1001"}
+            {
+                "assignment_id": 156,
+                "outcome": "Benign True Positive",
+                "note": "Test Note",
+                "triage_as": "Test",
+                "detection_ids": "1000,1001",
+            }
         ]
 
         mock_get.return_value.status_code = 200
@@ -78,7 +84,13 @@ class ResolveAssignmentAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         self.test_json["parameters"] = [
-            {"assignment_id": 21112, "outcome": "Benign True Positive", "note": "Test Note", "triage_as": "Test", "detection_ids": "1000,1001"}
+            {
+                "assignment_id": 21112,
+                "outcome": "Benign True Positive",
+                "note": "Test Note",
+                "triage_as": "Test",
+                "detection_ids": "1000,1001",
+            }
         ]
 
         mock_get.return_value.status_code = 200
@@ -105,7 +117,13 @@ class ResolveAssignmentAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         self.test_json["parameters"] = [
-            {"assignment_id": 156, "outcome": "False True", "note": "Test Note", "triage_as": "Test", "detection_ids": "1000,1001"}
+            {
+                "assignment_id": 156,
+                "outcome": "False True",
+                "note": "Test Note",
+                "triage_as": "Test",
+                "detection_ids": "1000,1001",
+            }
         ]
 
         mock_get.return_value.status_code = 200
@@ -114,7 +132,9 @@ class ResolveAssignmentAction(unittest.TestCase):
 
         mock_put.return_value.status_code = 400
         mock_put.return_value.headers = vectrandr_config.DEFAULT_HEADERS
-        mock_put.return_value.json.return_value = vectrandr_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        mock_put.return_value.json.return_value = (
+            vectrandr_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -147,7 +167,9 @@ class ResolveAssignmentAction(unittest.TestCase):
 
         mock_put.return_value.status_code = 400
         mock_put.return_value.headers = vectrandr_config.DEFAULT_HEADERS
-        mock_put.return_value.json.return_value = vectrandr_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        mock_put.return_value.json.return_value = (
+            vectrandr_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -165,7 +187,13 @@ class ResolveAssignmentAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         self.test_json["parameters"] = [
-            {"assignment_id": 156, "outcome": "Benign True Positive", "note": "Test Note", "triage_as": "Test", "detection_ids": "12345, 67890"}
+            {
+                "assignment_id": 156,
+                "outcome": "Benign True Positive",
+                "note": "Test Note",
+                "triage_as": "Test",
+                "detection_ids": "12345, 67890",
+            }
         ]
 
         mock_get.return_value.status_code = 200

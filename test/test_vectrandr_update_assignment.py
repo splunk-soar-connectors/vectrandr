@@ -93,7 +93,9 @@ class UpdateAssignmentAction(unittest.TestCase):
 
         mock_put.return_value.status_code = 400
         mock_put.return_value.headers = vectrandr_config.DEFAULT_HEADERS
-        mock_put.return_value.json.return_value = vectrandr_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        mock_put.return_value.json.return_value = (
+            vectrandr_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

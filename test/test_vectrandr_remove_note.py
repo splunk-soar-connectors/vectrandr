@@ -88,7 +88,9 @@ class RemoveNoteAction(unittest.TestCase):
         Token is available in the state file.
         Patch the delete() to return the valid response.
         """
-        self.test_json["parameters"] = [{"entity_type": "account_not_present", "entity_id": 1, "note_id": 123}]
+        self.test_json["parameters"] = [
+            {"entity_type": "account_not_present", "entity_id": 1, "note_id": 123}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

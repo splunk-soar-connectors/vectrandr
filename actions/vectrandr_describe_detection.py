@@ -31,7 +31,9 @@ class DescribeDetectionAction(BaseAction):
 
     def execute(self):
         """Execute the describe detection action."""
-        ret_val, detection_id = self._connector.util._validate_integer(self._action_result, self._param["detection_id"], "detection_id", True)
+        ret_val, detection_id = self._connector.util._validate_integer(
+            self._action_result, self._param["detection_id"], "detection_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -42,4 +44,6 @@ class DescribeDetectionAction(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, "The detection has been successfully fetched")
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, "The detection has been successfully fetched"
+        )

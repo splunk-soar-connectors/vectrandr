@@ -34,29 +34,41 @@ class RemoveTagsAction(BaseAction):
         entity_type = self._param["entity_type"].lower()
         tags_list = self._param["tags_list"]
 
-        ret_val, entity_id = self._connector.util._validate_integer(self._action_result, self._param["entity_id"], "entity_id", True)
+        ret_val, entity_id = self._connector.util._validate_integer(
+            self._action_result, self._param["entity_id"], "entity_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if entity_type not in consts.VECTRA_VALID_ENTITIES:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY
+            )
 
-        ret_val, tags_list = self._connector.util._extract_ids_from_params(self._action_result, "tags_list", tags_list, True, False)
+        ret_val, tags_list = self._connector.util._extract_ids_from_params(
+            self._action_result, "tags_list", tags_list, True, False
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        ret_val, all_tags = self._connector.util._get_entity_related_tags(self._action_result, entity_id, entity_type)
+        ret_val, all_tags = self._connector.util._get_entity_related_tags(
+            self._action_result, entity_id, entity_type
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         all_tags = [tag for tag in all_tags if tag not in tags_list]
 
-        ret_val, response = self._connector.util._add_remove_entity_related_tags(self._action_result, entity_id, entity_type, all_tags)
+        ret_val, response = self._connector.util._add_remove_entity_related_tags(
+            self._action_result, entity_id, entity_type, all_tags
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, "The tags has been removed successfully")
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, "The tags has been removed successfully"
+        )

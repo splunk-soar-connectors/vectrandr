@@ -25,11 +25,20 @@ import copy
 
 MARK_DETECTION_RESP = {"_meta": {"level": "Success", "message": "Successfully marked detections"}}
 
-MARK_INVALID_DETECTION_RESP = {"_meta": {"level": "errors", "message": "Failed to mark detections: no valid detection ids provided"}}
+MARK_INVALID_DETECTION_RESP = {
+    "_meta": {
+        "level": "errors",
+        "message": "Failed to mark detections: no valid detection ids provided",
+    }
+}
 
 GET_DETECTION_RESP = {
     "summary": {
-        "artifact": ["VMAL #2 windows 10.250.50.123 (shooricg123)", "602592549188:i-0257f7ac02f4330a2", "shooricg123"],
+        "artifact": [
+            "VMAL #2 windows 10.250.50.123 (shooricg123)",
+            "602592549188:i-0257f7ac02f4330a2",
+            "shooricg123",
+        ],
         "last_timestamp": "2023-08-21T06:52:23Z",
         "description": "This is the first time this host has been seen on the network.",
     },
@@ -99,8 +108,16 @@ GET_DETECTION_RESP = {
     "filtered_by_user": False,
     "filtered_by_rule": False,
     "grouped_details": [
-        {"artifact": "VMAL #2 windows 10.250.50.123 (shooricg123)", "via": "AWS Name", "last_timestamp": "2023-09-21T06:52:23Z"},
-        {"artifact": "602592549188:i-0257f7ac02f4330a2", "via": "AWS Resource Name", "last_timestamp": "2023-09-21T06:52:23Z"},
+        {
+            "artifact": "VMAL #2 windows 10.250.50.123 (shooricg123)",
+            "via": "AWS Name",
+            "last_timestamp": "2023-09-21T06:52:23Z",
+        },
+        {
+            "artifact": "602592549188:i-0257f7ac02f4330a2",
+            "via": "AWS Resource Name",
+            "last_timestamp": "2023-09-21T06:52:23Z",
+        },
         {"artifact": "shooricg123", "via": "Kerberos", "last_timestamp": "2023-09-21T06:52:23Z"},
     ],
     "campaign_summaries": [],
@@ -149,7 +166,13 @@ GET_ENTITY_RESP = {
             "privilege_category": None,
             "last_seen": "2023-09-21T09:24:50Z",
         },
-        {"id": 1, "uid": "krbtgt/archer.local@archer.local", "privilege": None, "privilege_category": None, "last_seen": "2023-09-21T08:45:50Z"},
+        {
+            "id": 1,
+            "uid": "krbtgt/archer.local@archer.local",
+            "privilege": None,
+            "privilege_category": None,
+            "last_seen": "2023-09-21T08:45:50Z",
+        },
         {
             "id": 3,
             "uid": "cifs/fs01.archer.local@archer.local",
@@ -163,7 +186,12 @@ GET_ENTITY_RESP = {
 
 GET_ENTITY_WITH_DETECTION_SET_RESP = copy.deepcopy(GET_ENTITY_RESP)
 GET_ENTITY_WITH_DETECTION_SET_RESP.update(
-    {"detection_set": ["https://10.253.255.11/api/v2.5/detections/12345", "https://10.253.255.11/api/v2.5/detections/67890"]}
+    {
+        "detection_set": [
+            "https://10.253.255.11/api/v2.5/detections/12345",
+            "https://10.253.255.11/api/v2.5/detections/67890",
+        ]
+    }
 )
 
 GET_DETECTION_SEARCH_RESP = dict()
@@ -219,21 +247,61 @@ ADD_UPDATE_ASSIGNMENT_RESP = {
     }
 }
 
-ADD_ASSIGNMENT_INVALID_ENTITY_ID_RESP = {"errors": [{"title": "Unable to look up specified entity"}]}
+ADD_ASSIGNMENT_INVALID_ENTITY_ID_RESP = {
+    "errors": [{"title": "Unable to look up specified entity"}]
+}
 
-ADD_ASSIGNMENT_INVALID_USER_ID_RESP = {"errors": [{"title": "User 55555559 does not have permissions to be assigned to hosts."}]}
+ADD_ASSIGNMENT_INVALID_USER_ID_RESP = {
+    "errors": [{"title": "User 55555559 does not have permissions to be assigned to hosts."}]
+}
 
 OUTCOMES_VALID = {
     "count": 6,
     "next": None,
     "previous": None,
     "results": [
-        {"id": 1, "builtin": True, "user_selectable": True, "title": "Benign True Positive", "category": "benign_True_positive"},
-        {"id": 2, "builtin": True, "user_selectable": True, "title": "Malicious True Positive", "category": "malicious_True_positive"},
-        {"id": 3, "builtin": True, "user_selectable": True, "title": "False Positive", "category": "False_positive"},
-        {"id": 10, "builtin": False, "user_selectable": True, "title": "test", "category": "benign_True_positive"},
-        {"id": 11, "builtin": False, "user_selectable": True, "title": "youhou oli test", "category": "False_positive"},
-        {"id": 12, "builtin": False, "user_selectable": True, "title": "youhou oli test2", "category": "False_positive"},
+        {
+            "id": 1,
+            "builtin": True,
+            "user_selectable": True,
+            "title": "Benign True Positive",
+            "category": "benign_True_positive",
+        },
+        {
+            "id": 2,
+            "builtin": True,
+            "user_selectable": True,
+            "title": "Malicious True Positive",
+            "category": "malicious_True_positive",
+        },
+        {
+            "id": 3,
+            "builtin": True,
+            "user_selectable": True,
+            "title": "False Positive",
+            "category": "False_positive",
+        },
+        {
+            "id": 10,
+            "builtin": False,
+            "user_selectable": True,
+            "title": "test",
+            "category": "benign_True_positive",
+        },
+        {
+            "id": 11,
+            "builtin": False,
+            "user_selectable": True,
+            "title": "youhou oli test",
+            "category": "False_positive",
+        },
+        {
+            "id": 12,
+            "builtin": False,
+            "user_selectable": True,
+            "title": "youhou oli test2",
+            "category": "False_positive",
+        },
     ],
 }
 
@@ -273,7 +341,13 @@ RESOLVE_ASSIGNMENT_RESP = {
                 "context": {"to": 20, "entity_t_score": 9, "entity_c_score": 48},
             },
         ],
-        "outcome": {"id": 1, "builtin": True, "user_selectable": True, "title": "Benign True Positive", "category": "benign_True_positive"},
+        "outcome": {
+            "id": 1,
+            "builtin": True,
+            "user_selectable": True,
+            "title": "Benign True Positive",
+            "category": "benign_True_positive",
+        },
         "resolved_by": {"id": 57, "username": "cds-splunk"},
         "triaged_detections": {},
         "host_id": 2578,
@@ -282,7 +356,9 @@ RESOLVE_ASSIGNMENT_RESP = {
     }
 }
 
-DETECTION_ID_NOT_EXIST = {"detection_ids": ["Detection id(s) \\{2222222\\} do not exist on this host."]}
+DETECTION_ID_NOT_EXIST = {
+    "detection_ids": ["Detection id(s) \\{2222222\\} do not exist on this host."]
+}
 
 PCAP_INVALID_DETECTION_RESP = {"status": 404, "reason": "File Not Found"}
 
@@ -310,10 +386,23 @@ GET_ENTITY_POLL_RESP = {
             "state": "active",
             "targets_key_asset": False,
             "is_targeting_key_asset": False,
-            "detection_set": ["https://10.253.255.11/api/v2.5/detections/13893", "https://10.253.255.11/api/v2.5/detections/13894"],
+            "detection_set": [
+                "https://10.253.255.11/api/v2.5/detections/13893",
+                "https://10.253.255.11/api/v2.5/detections/13894",
+            ],
             "host_artifact_set": [
-                {"type": "aws_vmachine_info", "value": "VMAL #2 windows 10.250.50.128 (endo-kao128)", "source": None, "siem": False},
-                {"type": "aws_vm_uuid", "value": "602592549188:i-0a364e63ae7dc45dc", "source": None, "siem": False},
+                {
+                    "type": "aws_vmachine_info",
+                    "value": "VMAL #2 windows 10.250.50.128 (endo-kao128)",
+                    "source": None,
+                    "siem": False,
+                },
+                {
+                    "type": "aws_vm_uuid",
+                    "value": "602592549188:i-0a364e63ae7dc45dc",
+                    "source": None,
+                    "siem": False,
+                },
                 {"type": "kerberos", "value": "endo-kao128", "source": None, "siem": False},
             ],
             "sensor": "eti2pc2s",
@@ -363,7 +452,12 @@ GET_ENTITY_POLL_RESP = {
                         "actor": 57,
                         "event_type": "reassigned",
                         "datetime": "2023-09-20T07:06:49Z",
-                        "context": {"from": 52, "to": 45, "entity_t_score": 73, "entity_c_score": 61},
+                        "context": {
+                            "from": 52,
+                            "to": 45,
+                            "entity_t_score": 73,
+                            "entity_c_score": 61,
+                        },
                     },
                     {
                         "assignment_id": 131,
@@ -637,7 +731,11 @@ GET_DETECTION_POLL_RESP = {
                     "uuid": "lsarpc",
                     "dst_hosts": [
                         {
-                            "dst_host": {"id": 2577, "name": "VMAL #2 - DC01", "ip": "10.250.100.32"},
+                            "dst_host": {
+                                "id": 2577,
+                                "name": "VMAL #2 - DC01",
+                                "ip": "10.250.100.32",
+                            },
                             "last_timestamp": "2023-12-14T02:41:22Z",
                             "dst_port": 445,
                             "dst_ip": "10.250.100.32",

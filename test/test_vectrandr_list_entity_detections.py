@@ -38,7 +38,9 @@ class ListEntityDetectionsAction(unittest.TestCase):
         self.connector = VectraNDRConnector()
         self.test_json = dict()
         self.test_json = dict(vectrandr_config.TEST_JSON)
-        self.test_json.update({"action": "list entity detections", "identifier": "list_entity_detections"})
+        self.test_json.update(
+            {"action": "list entity detections", "identifier": "list_entity_detections"}
+        )
 
         return super().setUp()
 

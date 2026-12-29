@@ -38,14 +38,20 @@ class OnPollAction(BaseAction):
                 input_date += "T00:00:00Z"
 
             # Parse the input date string with the specified format
-            date_object = datetime.strptime(input_date, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            date_object = datetime.strptime(input_date, "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=timezone.utc
+            )
 
             # Check if the parsed date is greater than or equal to '1970-01-01T00:00:00Z'
             # and less than or equal to the current time
             if date_object < datetime(1970, 1, 1, tzinfo=timezone.utc):
-                return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_UTC_SINCE_TIME_ERROR)
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.VECTRA_UTC_SINCE_TIME_ERROR
+                )
             elif date_object > datetime.now(tz=timezone.utc):
-                return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_GREATER_EQUAL_TIME_ERROR)
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.VECTRA_GREATER_EQUAL_TIME_ERROR
+                )
         except Exception as e:
             err_txt = self._connector.util._get_error_message_from_exception(e)
             if is_state:
@@ -60,9 +66,13 @@ class OnPollAction(BaseAction):
     def _get_on_poll_start_time(self, config):
         """Get on poll start time."""
         is_poll_now = self._connector.is_poll_now()
-        start_time_from_state = self._connector.state.get(consts.VECTRA_LAST_DETECTION_TIMESTAMP_IN_STATE)
+        start_time_from_state = self._connector.state.get(
+            consts.VECTRA_LAST_DETECTION_TIMESTAMP_IN_STATE
+        )
         if not is_poll_now and start_time_from_state:
-            ret_val = self.validate_date_format(self._action_result, start_time_from_state, is_state=True)
+            ret_val = self.validate_date_format(
+                self._action_result, start_time_from_state, is_state=True
+            )
             if not phantom.is_fail(ret_val):
                 return ret_val, start_time_from_state
             self._connector.save_progress("Invalid datetime format provided in state file")
@@ -75,14 +85,20 @@ class OnPollAction(BaseAction):
             ret_val = self.validate_date_format(self._action_result, start_time_from_cofig)
             return ret_val, start_time_from_cofig
 
-        self._connector.save_progress("Configuring the start time for polling to be three days from now")
-        time_before_3_days_from_now = (datetime.now() - timedelta(days=3)).isoformat(timespec="seconds")
+        self._connector.save_progress(
+            "Configuring the start time for polling to be three days from now"
+        )
+        time_before_3_days_from_now = (datetime.now() - timedelta(days=3)).isoformat(
+            timespec="seconds"
+        )
         return self._action_result.set_status(phantom.APP_SUCCESS), time_before_3_days_from_now
 
     def _get_entity_url(self, entity_type):
         """Get entity url."""
         if entity_type not in consts.VECTRA_VALID_ENTITIES:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY
+            )
         entity_type = consts.ENTITY_TYPE_MAPPING[entity_type]
 
         url = f"{consts.VECTRA_API_VERSION}{consts.VECTRA_POLL_ENTITY_ENDPOINT.format(entity_type=entity_type)}"
@@ -130,13 +146,19 @@ class OnPollAction(BaseAction):
         """Get detection filters"""
         query_string = ""
         if entity_type == "host":
-            query_string = f'detection.src_{entity_type}.id:{entity_id} AND detection.state:"active"'
+            query_string = (
+                f'detection.src_{entity_type}.id:{entity_id} AND detection.state:"active"'
+            )
         elif entity_type == "account":
-            query_string = f'detection.src_linked_{entity_type}.id:{entity_id} AND detection.state:"active"'
+            query_string = (
+                f'detection.src_linked_{entity_type}.id:{entity_id} AND detection.state:"active"'
+            )
 
         if detection_category:
             if detection_category not in consts.VECTRA_DETECTION_CATEGORIES_MAPPING:
-                return self._action_result.set_status(phantom.APP_ERROR, "Please provide valid value for detection category"), None
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Please provide valid value for detection category"
+                ), None
             elif detection_category != "All":
                 query_string += f" AND detection.detection_category:{consts.VECTRA_DETECTION_CATEGORIES_MAPPING[detection_category]}"
 
@@ -171,7 +193,14 @@ class OnPollAction(BaseAction):
 
         :return: dict - A dictionary containing the mapped parameters with specific keys.
         """
-        return {"label": label, "name": name, "cef_types": cef_types, "source_data_identifier": sdi, "cef": cef, "severity": severity}
+        return {
+            "label": label,
+            "name": name,
+            "cef_types": cef_types,
+            "source_data_identifier": sdi,
+            "cef": cef,
+            "severity": severity,
+        }
 
     def _create_artifacts(self, entity, severity, entity_type):
         """Create artifacts of entity, detection, and assignment."""
@@ -184,29 +213,55 @@ class OnPollAction(BaseAction):
             # remove unwanted _doc_modified_ts from the detection
             detection.pop("_doc_modified_ts", None)
             cef_types = consts.VECTRA_CEF_TYPES["detection"]
-            artifacts.append(self._map_to_soar_keys("Detection", "Detection Artifact", cef_types, identifier, detection, severity))
+            artifacts.append(
+                self._map_to_soar_keys(
+                    "Detection", "Detection Artifact", cef_types, identifier, detection, severity
+                )
+            )
 
         if assignment:
             identifier = self._get_identifier(assignment)
             cef_types = consts.VECTRA_CEF_TYPES["assignment"]
-            artifacts.append(self._map_to_soar_keys("Assignment", "Assignment Artifact", cef_types, identifier, assignment, severity))
+            artifacts.append(
+                self._map_to_soar_keys(
+                    "Assignment", "Assignment Artifact", cef_types, identifier, assignment, severity
+                )
+            )
 
         identifier = self._get_identifier(entity, entity_type)
-        artifacts.append(self._map_to_soar_keys("Entity", "Entity Artifact", consts.VECTRA_CEF_TYPES["entity"], identifier, entity, severity))
+        artifacts.append(
+            self._map_to_soar_keys(
+                "Entity",
+                "Entity Artifact",
+                consts.VECTRA_CEF_TYPES["entity"],
+                identifier,
+                entity,
+                severity,
+            )
+        )
 
         return artifacts
 
     def _ingest_artifacts(self, artifacts, container_name, severity, sdi):
         """Ingest artifacts into SOAR."""
-        self._connector.debug_print(f"Ingesting {len(artifacts)} artifacts for {container_name} container with {severity} severity")
+        self._connector.debug_print(
+            f"Ingesting {len(artifacts)} artifacts for {container_name} container with {severity} severity"
+        )
 
-        container = {"name": container_name, "description": "Entity ingested from Vectra", "source_data_identifier": sdi, "severity": severity}
+        container = {
+            "name": container_name,
+            "description": "Entity ingested from Vectra",
+            "source_data_identifier": sdi,
+            "severity": severity,
+        }
         ret_val, message, cid = self._connector.save_container(container)
 
         if message == "Duplicate container found" and not self._connector.is_poll_now():
             self._connector._dup_entities += 1
 
-        self._connector.debug_print(f"save_container returns, ret_val: {ret_val}, reason: {message}, id: {cid}")
+        self._connector.debug_print(
+            f"save_container returns, ret_val: {ret_val}, reason: {message}, id: {cid}"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.set_status(phantom.APP_ERROR, message)
 
@@ -219,7 +274,9 @@ class OnPollAction(BaseAction):
 
         if artifacts:
             ret_val, message, ids = self._connector.save_artifacts(artifacts)
-            self._connector.debug_print(f"save_artifacts returns, value: {ret_val}, reason: {message}, ids: {ids}")
+            self._connector.debug_print(
+                f"save_artifacts returns, value: {ret_val}, reason: {message}, ids: {ids}"
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.set_status(phantom.APP_ERROR, message)
 
@@ -231,11 +288,17 @@ class OnPollAction(BaseAction):
         config = self._connector.config
 
         if self._connector.is_poll_now():
-            max_allowed_container = config.get("manual_max_allowed_container", consts.VECTRA_DEFAULT_MAX_ALLOWED_CONTAINERS)
+            max_allowed_container = config.get(
+                "manual_max_allowed_container", consts.VECTRA_DEFAULT_MAX_ALLOWED_CONTAINERS
+            )
         else:
-            max_allowed_container = config.get("schedule_max_allowed_container", consts.VECTRA_DEFAULT_MAX_ALLOWED_CONTAINERS)
+            max_allowed_container = config.get(
+                "schedule_max_allowed_container", consts.VECTRA_DEFAULT_MAX_ALLOWED_CONTAINERS
+            )
 
-        ret_val, _ = self._connector.util._validate_integer(self._action_result, max_allowed_container, "Max container allowed", False)
+        ret_val, _ = self._connector.util._validate_integer(
+            self._action_result, max_allowed_container, "Max container allowed", False
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -266,7 +329,9 @@ class OnPollAction(BaseAction):
 
             self._connector.send_progress("Getting Entities....")
 
-            ret_val, entities = self._connector.util._paginator(self._action_result, url, params=params, limit=max_allowed_container)
+            ret_val, entities = self._connector.util._paginator(
+                self._action_result, url, params=params, limit=max_allowed_container
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status()
 
@@ -275,17 +340,25 @@ class OnPollAction(BaseAction):
                 self._connector.send_progress("Getting Detections....")
 
                 entity_id = entity.get("id")
-                ret_val, query_string = self._get_detection_filters(entity_id, entity_type, detection_category, detection_type)
+                ret_val, query_string = self._get_detection_filters(
+                    entity_id, entity_type, detection_category, detection_type
+                )
                 if phantom.is_fail(ret_val):
                     return self._action_result.get_status()
 
-                detection_url = f"{consts.VECTRA_API_2_2_VERSION}{consts.VECTRA_SEARCH_DETECTIONS_ENDPOINT}"
-                ret_val, detections = self._connector.util._paginator(self._action_result, detection_url, params={"query_string": query_string})
+                detection_url = (
+                    f"{consts.VECTRA_API_2_2_VERSION}{consts.VECTRA_SEARCH_DETECTIONS_ENDPOINT}"
+                )
+                ret_val, detections = self._connector.util._paginator(
+                    self._action_result, detection_url, params={"query_string": query_string}
+                )
                 if phantom.is_fail(ret_val):
                     return self._action_result.get_status()
 
                 entity["detections"] = detections
-                self._connector.debug_print("Got total {} detections".format(len(entity.get("detections", []))))
+                self._connector.debug_print(
+                    "Got total {} detections".format(len(entity.get("detections", [])))
+                )
 
             for entity in entities:
                 # by default severity will be None from API
@@ -312,9 +385,9 @@ class OnPollAction(BaseAction):
 
             if entities and not self._connector.is_poll_now():
                 # save the last modified timestamp into the state file
-                self._connector.state[consts.VECTRA_LAST_DETECTION_TIMESTAMP_IN_STATE] = entities[-1][
-                    consts.VECTRA_LAST_DETECTION_TIMESTAMP_IN_STATE
-                ]
+                self._connector.state[consts.VECTRA_LAST_DETECTION_TIMESTAMP_IN_STATE] = entities[
+                    -1
+                ][consts.VECTRA_LAST_DETECTION_TIMESTAMP_IN_STATE]
 
             if total_ingested >= container_limit:
                 break

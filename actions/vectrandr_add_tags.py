@@ -34,19 +34,28 @@ class AddTagsAction(BaseAction):
         object_type = self._param["object_type"].lower()
         tags_list = self._param["tags_list"]
 
-        ret_val, object_id = self._connector.util._validate_integer(self._action_result, self._param["object_id"], "object_id", True)
+        ret_val, object_id = self._connector.util._validate_integer(
+            self._action_result, self._param["object_id"], "object_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if object_type not in consts.VECTRA_VALID_ENTITIES and object_type != "detection":
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_DROPDOWN_VALUE.format(key="object_type"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                consts.VECTRA_ERROR_INVALID_DROPDOWN_VALUE.format(key="object_type"),
+            )
 
-        ret_val, tags_list = self._connector.util._extract_ids_from_params(self._action_result, "tags_list", tags_list, True, False)
+        ret_val, tags_list = self._connector.util._extract_ids_from_params(
+            self._action_result, "tags_list", tags_list, True, False
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        ret_val, all_tags = self._connector.util._get_entity_related_tags(self._action_result, object_id, object_type)
+        ret_val, all_tags = self._connector.util._get_entity_related_tags(
+            self._action_result, object_id, object_type
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
@@ -55,10 +64,14 @@ class AddTagsAction(BaseAction):
 
         all_tags = list(dict.fromkeys(all_tags))
 
-        ret_val, response = self._connector.util._add_remove_entity_related_tags(self._action_result, object_id, object_type, all_tags)
+        ret_val, response = self._connector.util._add_remove_entity_related_tags(
+            self._action_result, object_id, object_type, all_tags
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, "The tags has been added successfully")
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, "The tags has been added successfully"
+        )

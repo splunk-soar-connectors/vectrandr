@@ -43,8 +43,12 @@ class DownloadPCAPAction(unittest.TestCase):
         self.file_to_zip = "testlogfile.pcap"
         if self.__dict__["_testMethodName"] == "test_download_pcap_pass":
             self.connector._BaseConnector__action_name = self.connector.get_action_identifier()
-            self.test_json.update({"user_session_token": vectrandr_config.get_session_id(self.connector)})
-            self.test_json.update({"container_id": vectrandr_config.create_container(self.connector)})
+            self.test_json.update(
+                {"user_session_token": vectrandr_config.get_session_id(self.connector)}
+            )
+            self.test_json.update(
+                {"container_id": vectrandr_config.create_container(self.connector)}
+            )
 
         return super().setUp()
 

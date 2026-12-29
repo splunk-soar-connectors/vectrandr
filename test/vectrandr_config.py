@@ -45,7 +45,11 @@ session_id = None
 cipher_text = encryption_helper.encrypt("<dummy_api_token>", DEFAULT_ASSET_ID)
 
 ACTION_HEADER = {"Authorization": "Token <dummy_api_token>", "User-agent": USER_AGENT}
-TOKEN_HEADER = {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json", "User-agent": USER_AGENT}
+TOKEN_HEADER = {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "Accept": "application/json",
+    "User-agent": USER_AGENT,
+}
 
 TEST_JSON = {
     "action": "<action name>",
@@ -104,7 +108,11 @@ def create_container(connector, verify=False):
     :return: Container id
     """
     sdi = uuid.uuid4()
-    container = {"name": f"Added by unittest {sdi}", "label": "events", "source_data_identifier": f"{sdi}"}
+    container = {
+        "name": f"Added by unittest {sdi}",
+        "label": "events",
+        "source_data_identifier": f"{sdi}",
+    }
 
     response = requests.post(
         f"{connector._get_phantom_base_url()}rest/container",

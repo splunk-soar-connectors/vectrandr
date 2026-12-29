@@ -33,21 +33,29 @@ class AddAssignmentAction(BaseAction):
         """Execute the add assignment action."""
         entity_type = self._param["entity_type"].lower()
 
-        ret_val, entity_id = self._connector.util._validate_integer(self._action_result, self._param["entity_id"], "entity_id", True)
+        ret_val, entity_id = self._connector.util._validate_integer(
+            self._action_result, self._param["entity_id"], "entity_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if entity_type not in consts.VECTRA_VALID_ENTITIES:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY
+            )
 
-        ret_val, user_id = self._connector.util._validate_integer(self._action_result, self._param["user_id"], "user_id", True)
+        ret_val, user_id = self._connector.util._validate_integer(
+            self._action_result, self._param["user_id"], "user_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         url = f"{consts.VECTRA_API_VERSION}{consts.VECTRA_ADD_ASSIGNMENT_ENDPOINT}"
         payload = {f"assign_{entity_type}_id": entity_id, "assign_to_user_id": user_id}
 
-        ret_val, response = self._connector.util._make_rest_call_helper(url, self._action_result, method="post", json=payload)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            url, self._action_result, method="post", json=payload
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()

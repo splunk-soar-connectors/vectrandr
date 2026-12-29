@@ -75,14 +75,28 @@ class TestValidateIntegerMethod(unittest.TestCase):
     @parameterized.expand(
         [
             ["float", "10.5", "Please provide a valid integer value in the 'page' parameter"],
-            ["negative", "-10", "Please provide a valid non-negative integer value in the 'page' parameter"],
-            ["zero_not_allowed", "0", "Please provide a non-zero positive integer value in the 'page' parameter"],
-            ["alphanumeric", "abc12", "Please provide a valid integer value in the 'page' parameter"],
+            [
+                "negative",
+                "-10",
+                "Please provide a valid non-negative integer value in the 'page' parameter",
+            ],
+            [
+                "zero_not_allowed",
+                "0",
+                "Please provide a non-zero positive integer value in the 'page' parameter",
+            ],
+            [
+                "alphanumeric",
+                "abc12",
+                "Please provide a valid integer value in the 'page' parameter",
+            ],
         ]
     )
     def test_validate_integer_fail(self, _, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
-        ret_val, output = self.util._validate_integer(self.action_result, input_value, "page", False)
+        ret_val, output = self.util._validate_integer(
+            self.action_result, input_value, "page", False
+        )
 
         self.assertFalse(ret_val)
         self.assertIsNone(output)
@@ -108,7 +122,11 @@ class TestGetErrorMessageFromException(unittest.TestCase):
                 "Error message: Error message unavailable. Please check the asset configuration and|or action parameters",
             ],
             ["exception_with_single_arg", Exception("test message"), "Error message: test message"],
-            ["exception_with_multiple_args", Exception("test code", "test message"), "Error code: test code. Error message: test message"],
+            [
+                "exception_with_multiple_args",
+                Exception("test code", "test message"),
+                "Error code: test code. Error message: test message",
+            ],
         ]
     )
     def test_get_error_message_from_exception(self, _, input_value, expected_message):
@@ -128,7 +146,12 @@ class TestProcessEmptyResponse(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand(
-        [["success_code", 200, True, {}], ["success_code", 201, True, {}], ["success_code", 204, True, {}], ["error_code", 401, False, None]]
+        [
+            ["success_code", 200, True, {}],
+            ["success_code", 201, True, {}],
+            ["success_code", 204, True, {}],
+            ["error_code", 401, False, None],
+        ]
     )
     def test_process_empty_response(self, _, mock_code, expected_status, expected_value):
         """Test the pass and fail cases of process empty response method."""
@@ -293,7 +316,9 @@ class TestProcessPcapResponse(unittest.TestCase):
 
     def test_process_pcap_response_reduces_filename_to_leaf(self):
         """Test that an upstream traversal filename cannot escape the vault temp directory."""
-        self.response.headers = {"Content-Disposition": 'attachment; filename="../../tmp/planted.txt"'}
+        self.response.headers = {
+            "Content-Disposition": 'attachment; filename="../../tmp/planted.txt"'
+        }
         self.response.status_code = 200
         self.response.iter_content.return_value = [b"safe"]
 

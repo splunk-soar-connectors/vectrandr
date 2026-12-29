@@ -37,27 +37,45 @@ VECTRA_UPDATE_ASSIGNMENT_ENDPOINT = "/assignments/{assignment_id}"
 VECTRA_RESOLVE_ASSIGNMENT_ENDPOINT = "/assignments/{assignment_id}/resolve"
 VECTRA_OUTCOMES_ENDPOINT = "/assignment_outcomes"
 SPLUNK_SOAR_CREATE_SEVERITY_ENDPOINT = "{url}rest/severity"
-SPLUNK_SOAR_GET_CONTAINER_ARTIFACT_ENDPOINT = "{url}rest/artifact?_filter_container_id={container_id}"
+SPLUNK_SOAR_GET_CONTAINER_ARTIFACT_ENDPOINT = (
+    "{url}rest/artifact?_filter_container_id={container_id}"
+)
 SPLUNK_SOAR_ARTIFACT_ENDPOINT = "{url}rest/artifact/{artifact_id}"
 
 VECTRA_EMPTY_RESPONSE_STATUS_CODE = [200, 201, 204]
-VECTRA_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+VECTRA_ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 VECTRA_SUCCESS_TEST_CONNECTIVITY = "Test Connectivity Passed"
 VECTRA_ERROR_TEST_CONNECTIVITY = "Test Connectivity Failed"
 VECTRA_ERROR_JSON_RESPONSE = "Error message: {0}"
-VECTRA_ERROR_GENERAL_HTML_MESSAGE = "Error from server. Status code: {0}, Reason: {1}, Error message: {2}"
+VECTRA_ERROR_GENERAL_HTML_MESSAGE = (
+    "Error from server. Status code: {0}, Reason: {1}, Error message: {2}"
+)
 VECTRA_ERROR_REST_CALL = "Error connecting to server. Details: {0}"
 VECTRA_ERROR_INVALID_ENTITY = "Invalid entity"
-VECTRA_ERROR_INVALID_DROPDOWN_VALUE = "Please provide a valid dropdown value in the '{key}' parameter"
+VECTRA_ERROR_INVALID_DROPDOWN_VALUE = (
+    "Please provide a valid dropdown value in the '{key}' parameter"
+)
 VECTRA_ERROR_EMPTY_RESPONSE = "Status code: {}. Empty response and no information available"
-VECTRA_ERROR_NEGATIVE_INT_PARAM = "Please provide a valid non-negative integer value in the '{key}' parameter"
-VECTRA_ERROR_ZERO_INT_PARAM = "Please provide a non-zero positive integer value in the '{key}' parameter"
+VECTRA_ERROR_NEGATIVE_INT_PARAM = (
+    "Please provide a valid non-negative integer value in the '{key}' parameter"
+)
+VECTRA_ERROR_ZERO_INT_PARAM = (
+    "Please provide a non-zero positive integer value in the '{key}' parameter"
+)
 VECTRA_ERROR_INVALID_INT_PARAM = "Please provide a valid integer value in the '{key}' parameter"
 VECTRA_ERROR_GENERAL_MESSAGE = "Status code: {}, Data from server: {}"
 VECTRA_ERROR_HTML_RESPONSE = "Error parsing html response"
-VECTRA_UTC_SINCE_TIME_ERROR = "Please provide time in the span of UTC time since Unix epoch 1970-01-01T00:00:00Z."
-VECTRA_GREATER_EQUAL_TIME_ERROR = "Invalid {0}, can not be greater than or equal to current UTC time"
-VECTRA_ERROR_MAX_INT_PARAM = "Please provide a valid integer value upto {max_value} in the '{key}' parameter"
+VECTRA_UTC_SINCE_TIME_ERROR = (
+    "Please provide time in the span of UTC time since Unix epoch 1970-01-01T00:00:00Z."
+)
+VECTRA_GREATER_EQUAL_TIME_ERROR = (
+    "Invalid {0}, can not be greater than or equal to current UTC time"
+)
+VECTRA_ERROR_MAX_INT_PARAM = (
+    "Please provide a valid integer value upto {max_value} in the '{key}' parameter"
+)
 VECTRA_VALID_ENTITIES = ["host", "account"]
 ENTITY_TYPE_MAPPING = {"host": "hosts", "account": "accounts", "detection": "detections"}
 VECTRA_DETECTION_CATEGORIES_MAPPING = {
@@ -71,7 +89,11 @@ VECTRA_DETECTION_CATEGORIES_MAPPING = {
 }
 VECTRA_CEF_TYPES = {
     "entity": {"id": ["entity id"], "type": ["entity type"]},
-    "detection": {"id": ["detection id"], "type": ["detection type"], "category": ["detection category"]},
+    "detection": {
+        "id": ["detection id"],
+        "type": ["detection type"],
+        "category": ["detection category"],
+    },
     "assignment": {"id": ["assignment id"]},
 }
 

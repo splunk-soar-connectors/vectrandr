@@ -33,17 +33,23 @@ class ListEntityDetectionsAction(BaseAction):
         """Execute the list entity detections action."""
         entity_type = self._param["entity_type"].lower()
 
-        ret_val, entity_id = self._connector.util._validate_integer(self._action_result, self._param["entity_id"], "entity_id", True)
+        ret_val, entity_id = self._connector.util._validate_integer(
+            self._action_result, self._param["entity_id"], "entity_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if entity_type not in consts.VECTRA_VALID_ENTITIES:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY
+            )
 
         if entity_type == "account":
             entity_type = "linked_account"
 
-        params = {"query_string": f'detection.src_{entity_type}.id:{entity_id} AND detection.state:"active"'}
+        params = {
+            "query_string": f'detection.src_{entity_type}.id:{entity_id} AND detection.state:"active"'
+        }
 
         url = f"{consts.VECTRA_API_2_2_VERSION}{consts.VECTRA_SEARCH_DETECTIONS_ENDPOINT}"
 

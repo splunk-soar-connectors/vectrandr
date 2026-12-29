@@ -30,11 +30,15 @@ class MarkDetectionAction(BaseAction):
 
     def execute(self):
         """Execute the mark detection action."""
-        ret_val, detection_id = self._connector.util._validate_integer(self._action_result, self._param["detection_id"], "detection_id", True)
+        ret_val, detection_id = self._connector.util._validate_integer(
+            self._action_result, self._param["detection_id"], "detection_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        ret_val, response = self._connector.util._mark_detection(self._action_result, [detection_id], "True")
+        ret_val, response = self._connector.util._mark_detection(
+            self._action_result, [detection_id], "True"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 

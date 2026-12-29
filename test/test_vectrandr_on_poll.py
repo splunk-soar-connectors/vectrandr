@@ -66,7 +66,9 @@ class TestOnPollAction(unittest.TestCase):
                 "detection_type": "Reconnaissance",
             }
         )
-        self.test_json.update({"user_session_token": vectrandr_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": vectrandr_config.get_session_id(self.connector)}
+        )
         entity_type = "hosts"
         mock_get.get(
             f"{vectrandr_config.DUMMY_BASE_URL}{consts.VECTRA_API_VERSION}{consts.VECTRA_POLL_ENTITY_ENDPOINT.format(entity_type=entity_type)}",
@@ -82,14 +84,21 @@ class TestOnPollAction(unittest.TestCase):
             json=vectrandr_responses.GET_DETECTION_POLL_RESP,
         )
         SOAR_GET_ARTIFACTS_ENDPOINT = consts.SPLUNK_SOAR_GET_CONTAINER_ARTIFACT_ENDPOINT.format(
-            url=self.connector.get_phantom_base_url(), container_id=vectrandr_config.create_container(self.connector)
+            url=self.connector.get_phantom_base_url(),
+            container_id=vectrandr_config.create_container(self.connector),
         )
         mock_get.get(
-            SOAR_GET_ARTIFACTS_ENDPOINT, status_code=200, headers=vectrandr_config.DEFAULT_HEADERS, json=vectrandr_responses.GET_ARTIFACT_DETAILS
+            SOAR_GET_ARTIFACTS_ENDPOINT,
+            status_code=200,
+            headers=vectrandr_config.DEFAULT_HEADERS,
+            json=vectrandr_responses.GET_ARTIFACT_DETAILS,
         )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
         self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], ret_val["result_summary"]["total_objects"])
+        self.assertEqual(
+            ret_val["result_summary"]["total_objects_successful"],
+            ret_val["result_summary"]["total_objects"],
+        )
