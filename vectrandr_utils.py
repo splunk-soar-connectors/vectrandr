@@ -577,9 +577,11 @@ class VectraNDRUtils:
             tuple: A tuple containing the status and a list of extracted ids.
         """
         if is_numeric:
-            ids_list = [int(id.strip()) for id in ids.split(",") if id.strip().isnumeric()]
+            ids_list = [
+                int(entry_id.strip()) for entry_id in ids.split(",") if entry_id.strip().isnumeric()
+            ]
         else:
-            ids_list = [id.strip() for id in ids.split(",") if id.strip()]
+            ids_list = [entry_id.strip() for entry_id in ids.split(",") if entry_id.strip()]
         if not ids_list and required:  # If required param
             return action_result.set_status(
                 phantom.APP_ERROR, f"Please provide a valid value in the '{param}' action parameter"
