@@ -43,7 +43,7 @@ class TestRetValClass(unittest.TestCase):
             ["two_value", [True, {"key": "value"}], (True, {"key": "value"})],
         ]
     )
-    def test_ret_val_pass(self, _, input_val, expected):
+    def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
         self.assertEqual(output, expected)
@@ -64,7 +64,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ["integer", "10", 10, ""],
         ]
     )
-    def test_validate_integer_pass(self, _, input_value, expected_value, expected_message):
+    def test_validate_integer_pass(self, case_name, input_value, expected_value, expected_message):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(self.action_result, input_value, "page", True)
 
@@ -92,7 +92,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ],
         ]
     )
-    def test_validate_integer_fail(self, _, input_value, expected_message):
+    def test_validate_integer_fail(self, case_name, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(
             self.action_result, input_value, "page", False
@@ -129,7 +129,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
             ],
         ]
     )
-    def test_get_error_message_from_exception(self, _, input_value, expected_message):
+    def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
         self.assertEqual(error_text, expected_message)
@@ -153,7 +153,7 @@ class TestProcessEmptyResponse(unittest.TestCase):
             ["error_code", 401, False, None],
         ]
     )
-    def test_process_empty_response(self, _, mock_code, expected_status, expected_value):
+    def test_process_empty_response(self, case_name, mock_code, expected_status, expected_value):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
@@ -181,7 +181,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
             ],
         ]
     )
-    def test_process_html_response(self, _, response_value, expected_value, expected_message):
+    def test_process_html_response(
+        self, case_name, response_value, expected_value, expected_message
+    ):
         """Test the pass and fail cases of process html response method."""
         if response_value:
             self.response.text = response_value
