@@ -4,7 +4,7 @@ Publisher: Vectra AI <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: Vectra AI <br>
 Product Name: Vectra AI <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 Vectra AI is the leader in AI-driven threat detection and response for hybrid and multi-cloud enterprises. Organizations worldwide rely on Vectra to stay ahead of modern cyber-attacks. The Vectra AI App enables the security operations team to consume Vectra's Quadrant User Experience signal and take appropriate action whether automated, semi-automated, or manual, using Splunk SOAR
 
