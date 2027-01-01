@@ -65,9 +65,9 @@ class RemoveTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["result_summary"]["total_objects"] == 1  # noqa: S101
+        assert ret_val["result_summary"]["total_objects_successful"] == 1  # noqa: S101
+        assert ret_val["status"] == "success"  # noqa: S101
 
     @patch("vectrandr_utils.requests.get")
     def test_remove_tags_notexist_entity_id(self, mock_get):
@@ -87,9 +87,9 @@ class RemoveTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1  # noqa: S101
+        assert ret_val["result_summary"]["total_objects_successful"] == 0  # noqa: S101
+        assert ret_val["status"] == "failed"  # noqa: S101
 
     def test_remove_tags_invalid_entity_type(self):
         """Test the invalid case for the remove tags action.
@@ -104,9 +104,9 @@ class RemoveTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1  # noqa: S101
+        assert ret_val["result_summary"]["total_objects_successful"] == 0  # noqa: S101
+        assert ret_val["status"] == "failed"  # noqa: S101
 
     def test_remove_tags_invalid_tags_list(self):
         """Test the invalid case for the remove tags action.
@@ -121,6 +121,6 @@ class RemoveTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1  # noqa: S101
+        assert ret_val["result_summary"]["total_objects_successful"] == 0  # noqa: S101
+        assert ret_val["status"] == "failed"  # noqa: S101

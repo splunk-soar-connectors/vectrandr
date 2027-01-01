@@ -46,7 +46,7 @@ class TestRetValClass(unittest.TestCase):
     def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
-        self.assertEqual(output, expected)
+        assert output == expected  # noqa: S101
 
 
 class TestValidateIntegerMethod(unittest.TestCase):
@@ -68,9 +68,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(self.action_result, input_value, "page", True)
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val  # noqa: S101
+        assert output == expected_value  # noqa: S101
+        assert self.action_result.get_message() == expected_message  # noqa: S101
 
     @parameterized.expand(
         [
@@ -98,9 +98,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
             self.action_result, input_value, "page", False
         )
 
-        self.assertFalse(ret_val)
-        self.assertIsNone(output)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert not ret_val  # noqa: S101
+        assert output is None  # noqa: S101
+        assert self.action_result.get_message() == expected_message  # noqa: S101
 
 
 class TestGetErrorMessageFromException(unittest.TestCase):
@@ -132,7 +132,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
     def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
-        self.assertEqual(error_text, expected_message)
+        assert error_text == expected_message  # noqa: S101
 
 
 class TestProcessEmptyResponse(unittest.TestCase):
@@ -157,8 +157,8 @@ class TestProcessEmptyResponse(unittest.TestCase):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status  # noqa: S101
+        assert value == expected_value  # noqa: S101
 
 
 class TestProcessHtmlResponse(unittest.TestCase):
@@ -190,9 +190,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
         self.response.status_code = 500
         self.response.reason = "Internal Server Error"
         status, value = self.util._process_html_response(self.response, self.action_result)
-        self.assertEqual(status, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
-        self.assertIsNone(value)
+        assert status == expected_value  # noqa: S101
+        assert self.action_result.get_message() == expected_message  # noqa: S101
+        assert value is None  # noqa: S101
 
 
 class TestProcessJsonResponse(unittest.TestCase):
@@ -216,7 +216,7 @@ class TestProcessJsonResponse(unittest.TestCase):
 
         result = self.util._process_json_response(self.response, self.action_result)
 
-        self.assertEqual(result, (True, {"key": "value"}))
+        assert result == (True, {"key": "value"})  # noqa: S101
         action_result_mock.set_status.assert_not_called()
 
     def test_error_response(self):
@@ -226,7 +226,8 @@ class TestProcessJsonResponse(unittest.TestCase):
 
         result = self.util._process_json_response(self.response, self.action_result)
 
-        self.assertEqual(result[0], False)
+        expected_result = False
+        assert result[0] == expected_result  # noqa: S101
 
     def test_json_parsing_error(self):
         """Test the parsing error response handling of the _process_json_response method."""
@@ -235,7 +236,8 @@ class TestProcessJsonResponse(unittest.TestCase):
 
         result = self.util._process_json_response(self.response, self.action_result)
 
-        self.assertEqual(result[0], False)
+        expected_result = False
+        assert result[0] == expected_result  # noqa: S101
 
 
 class TestProcessPcapResponse(unittest.TestCase):
@@ -278,8 +280,8 @@ class TestProcessPcapResponse(unittest.TestCase):
         result = self.util._process_pcap_response(self.response, self.action_result)
 
         # Assert the expected result
-        self.assertEqual(result[0], phantom.APP_SUCCESS)
-        self.assertIsNone(result[1])
+        assert result[0] == phantom.APP_SUCCESS  # noqa: S101
+        assert result[1] is None  # noqa: S101
 
         # Assert that the progress message was saved
         # self.util._connector.save_progress.assert_called_with_prefix("Using temp directory: /opt/phantom/vault/tmp/{guid}")
@@ -287,7 +289,7 @@ class TestProcessPcapResponse(unittest.TestCase):
         # Assert that the file was written to disk correctly
         with open(self.util.file_path, "rb") as f:
             data = f.read()
-            self.assertEqual(data, b"chunk1chunk2")
+            assert data == b"chunk1chunk2"  # noqa: S101
 
     def test_process_pcap_response_error(self):
         """
@@ -313,8 +315,8 @@ class TestProcessPcapResponse(unittest.TestCase):
         result = self.util._process_pcap_response(self.response, self.action_result)
 
         # Assert the expected result
-        self.assertEqual(result[0], phantom.APP_ERROR)
-        self.assertIsNone(result[1])
+        assert result[0] == phantom.APP_ERROR  # noqa: S101
+        assert result[1] is None  # noqa: S101
 
     def test_process_pcap_response_reduces_filename_to_leaf(self):
         """Test that an upstream traversal filename cannot escape the vault temp directory."""
@@ -326,9 +328,9 @@ class TestProcessPcapResponse(unittest.TestCase):
 
         result = self.util._process_pcap_response(self.response, self.action_result)
 
-        self.assertEqual(result[0], phantom.APP_SUCCESS)
-        self.assertEqual(os.path.basename(self.util.file_path), "planted.txt")
-        self.assertNotEqual(self.util.file_path, "/tmp/planted.txt")
+        assert result[0] == phantom.APP_SUCCESS  # noqa: S101
+        assert os.path.basename(self.util.file_path) == "planted.txt"  # noqa: S101
+        assert self.util.file_path != "/tmp/planted.txt"  # noqa: S101
 
 
 class TestCreateCriticalSeverity(unittest.TestCase):
@@ -371,6 +373,6 @@ class TestCreateCriticalSeverity(unittest.TestCase):
         mock_delete.return_value.status_code = 200
 
         self.util._create_critical_severity()
-        self.assertEqual(mock_post.call_count, 2)
+        assert mock_post.call_count == 2  # noqa: S101
         mock_get.assert_called_once_with(url, verify=False)
         mock_delete.assert_called_once_with(f"{url}/1", verify=False)

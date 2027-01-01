@@ -81,9 +81,9 @@ class DownloadPCAPAction(unittest.TestCase):
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
 
-            self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-            self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-            self.assertEqual(ret_val["status"], "success")
+            assert ret_val["result_summary"]["total_objects"] == 1  # noqa: S101
+            assert ret_val["result_summary"]["total_objects_successful"] == 1  # noqa: S101
+            assert ret_val["status"] == "success"  # noqa: S101
 
     @patch("vectrandr_utils.requests.get")
     def test_download_pcap_invalid_detection_id(self, mock_get):
@@ -100,4 +100,4 @@ class DownloadPCAPAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["status"] == "failed"  # noqa: S101

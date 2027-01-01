@@ -97,8 +97,8 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(
-            ret_val["result_summary"]["total_objects_successful"],
-            ret_val["result_summary"]["total_objects"],
+        assert ret_val["result_data"][0]["status"] == "success"  # noqa: S101
+        assert (  # noqa: S101
+            ret_val["result_summary"]["total_objects_successful"]
+            == ret_val["result_summary"]["total_objects"]
         )
