@@ -1,4 +1,4 @@
-# File: vectrandr_resolve_assignment.py
+# This source file is vectrandr_resolve_assignment.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

@@ -1,4 +1,4 @@
-# File: vectrandr_utils.py
+# This source file is vectrandr_utils.py.
 #
 # Copyright (c) Vectra, 2024-2026
 #

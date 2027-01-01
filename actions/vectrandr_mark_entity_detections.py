@@ -1,4 +1,4 @@
-# File: vectrandr_mark_entity_detection.py
+# This source file is vectrandr_mark_entity_detection.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

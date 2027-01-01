@@ -1,4 +1,4 @@
-# File: vectrandr_responses.py
+# This source file is vectrandr_responses.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

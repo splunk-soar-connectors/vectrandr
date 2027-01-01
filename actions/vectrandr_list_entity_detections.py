@@ -1,4 +1,4 @@
-# File: vectrandr_list_entity_detections.py
+# This source file is vectrandr_list_entity_detections.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

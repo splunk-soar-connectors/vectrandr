@@ -1,4 +1,4 @@
-# File: vectrandr_consts.py
+# This source file is vectrandr_consts.py.
 #
 # Copyright (c) Vectra, 2024-2026
 #

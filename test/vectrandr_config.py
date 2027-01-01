@@ -1,4 +1,4 @@
-# File: vectrandr_config.py
+# This source file is vectrandr_config.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

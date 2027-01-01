@@ -1,4 +1,4 @@
-# File: vectrandr_on_poll.py
+# This source file is vectrandr_on_poll.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

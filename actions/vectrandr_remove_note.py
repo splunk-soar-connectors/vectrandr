@@ -1,4 +1,4 @@
-# File: vectrandr_remove_note.py
+# This source file is vectrandr_remove_note.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

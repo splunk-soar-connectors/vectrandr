@@ -1,4 +1,4 @@
-# File: test_vectrandr_update_assignment.py
+# This source file is test_vectrandr_update_assignment.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

@@ -1,4 +1,4 @@
-# File: test_vectrandr_describe_entity.py
+# This source file is test_vectrandr_describe_entity.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

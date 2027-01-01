@@ -1,4 +1,4 @@
-# File: vectrandr_connector.py
+# This source file is vectrandr_connector.py.
 #
 # Copyright (c) Vectra, 2024-2026
 #

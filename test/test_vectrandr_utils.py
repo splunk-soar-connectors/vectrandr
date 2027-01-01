@@ -1,4 +1,4 @@
-# File: test_vectraxdr_utils.py
+# This source file is test_vectraxdr_utils.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #
@@ -284,7 +284,6 @@ class TestProcessPcapResponse(unittest.TestCase):
         assert result[1] is None  # noqa: S101
 
         # Assert that the progress message was saved
-        # self.util._connector.save_progress.assert_called_with_prefix("Using temp directory: /opt/phantom/vault/tmp/{guid}")
 
         # Assert that the file was written to disk correctly
         with open(self.util.file_path, "rb") as f:

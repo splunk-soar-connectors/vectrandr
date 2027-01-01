@@ -1,4 +1,4 @@
-# File: test_vectrandr_unmark_detection.py
+# This source file is test_vectrandr_unmark_detection.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

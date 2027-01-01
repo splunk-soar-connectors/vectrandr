@@ -1,4 +1,4 @@
-# File: test_vectrandr_mark_detection.py
+# This source file is test_vectrandr_mark_detection.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

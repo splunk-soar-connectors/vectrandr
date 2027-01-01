@@ -1,4 +1,4 @@
-# File: vectrandr_add_tags.py
+# This source file is vectrandr_add_tags.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #

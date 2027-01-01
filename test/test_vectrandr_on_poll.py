@@ -1,4 +1,4 @@
-# File: test_vectrandr_on_poll.py
+# This source file is test_vectrandr_on_poll.py.
 #
 # Copyright (c) 2024-2026 Vectra
 #
